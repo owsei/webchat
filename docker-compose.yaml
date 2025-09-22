@@ -1,0 +1,28 @@
+services:
+  nginx_webchat:
+    hostname: nginx_webchat
+    container_name: nginx_webchat
+    build:
+      context: .
+      dockerfile: dockerfile_webchat_nginx
+    ports:
+      - "81:80"
+    # depends_on:
+    #   - fastapi
+    networks:
+      - webchatnet
+  
+  websocket:
+    hostname: websocket
+    container_name: websocket
+    build:
+      context: .
+      dockerfile: dockerfile_webchat_websocket
+    ports:
+      - "8081:8081"
+    networks:
+      - webchatnet
+
+networks:
+  webchatnet:
+    driver: bridge

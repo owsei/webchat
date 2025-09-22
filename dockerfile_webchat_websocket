@@ -1,0 +1,7 @@
+FROM node
+WORKDIR /code
+COPY ./websocket/requirements.txt /code/requirements.txt
+COPY ./websocket/ /code/
+RUN npm install ws jsonwebtoken
+
+CMD ["node", "server.js", "--port", "8081"]

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat WebSocket</title>
+    <!-- Fuentes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CesiumJS -->
+    <script src="https://cesium.com/downloads/cesiumjs/releases/1.111/Build/Cesium/Cesium.js"></script>
+    <link href="https://cesium.com/downloads/cesiumjs/releases/1.111/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+    
+
+</head>
+<body>
+  <h2>Chat con WebSocket</h2>
+  <input id="nombre" type="text" placeholder="Escribe tu nombre" />
+  <br>
+  <br>
+  <input id="mensaje" type="text" placeholder="Escribe algo..." />
+  <button onclick="enviarMensaje()">Enviar</button>
+  
+  <ul id="chat"></ul>
+
+  <script>
+    const socket = new WebSocket('ws://88.11.196.128:8081');
+    const chat = document.getElementById('chat');
+    const input = document.getElementById('mensaje');
+    let usuario = document.getElementById('nombre').value ? document.getElementById('nombre').value : 'Anonimo';
+
+    socket.onopen = () => {
+      console.log('Conectado al servidor');
+    };
+
+    socket.onmessage = event => {
+      const item = document.createElement('li');
+      item.textContent = event.data;
+      chat.appendChild(item);
+    };
+
+    function enviarMensaje() {
+      const texto = input.value;
+      let usuario = document.getElementById('nombre').value ? document.getElementById('nombre').value : 'Anonimo';
+      if (texto !== '') {
+        socket.send(JSON.stringify({ usuario, mensaje: texto }));
+        input.value = '';
+      }
+    }
+  </script>
+</body>
+</html>
